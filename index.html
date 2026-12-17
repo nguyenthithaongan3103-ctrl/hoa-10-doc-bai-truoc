@@ -19,6 +19,27 @@ table{border-collapse:collapse;width:100%;margin:15px 0;font-size:15px;table-lay
 footer{max-width:920px;margin:auto;padding:0 20px 40px;color:var(--muted);font:13px/1.6 Arial,sans-serif}
 @media(max-width:700px){body{font-size:15px;line-height:1.75}header{padding:30px 18px}header p{font-size:16px}.layout{grid-template-columns:1fr}nav{position:static}nav a{display:inline-block;margin-right:12px}article{padding:22px}table{font-size:13px}th,td{padding:8px}}
 @media print{body{background:white}header{padding:20px}main{padding:0}.layout{display:block}nav{display:none}article{border:0;box-shadow:none;padding:0}h2{break-after:avoid}a{color:inherit;text-decoration:none}}
+
+/* Animated multiple-choice practice */
+.quiz-intro{color:var(--muted);margin-bottom:18px}
+.quiz-progress{position:sticky;top:8px;z-index:2;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0 20px;box-shadow:0 5px 18px #4c31500b}
+.quiz-progress-track{height:7px;background:#eee8f1;border-radius:99px;overflow:hidden;margin-top:7px}
+.quiz-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#e8a8ca,#9883c5);border-radius:99px;transition:width .35s ease}
+.quiz-question{border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;background:#fff;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.quiz-question.is-visible{opacity:1;transform:translateY(0)}
+.quiz-question h3{margin:0 0 13px;font-size:17px}
+.quiz-options{display:grid;gap:9px}
+.quiz-option{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:11px 13px;border:1px solid #e8dfeb;border-radius:10px;background:#fcfaff;color:var(--ink);font:inherit;line-height:1.55;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.quiz-option:hover{border-color:#b99bc9;background:#faf4fc;transform:translateX(3px)}
+.quiz-option:focus-visible,.quiz-reset:focus-visible{outline:3px solid #d8b4e1;outline-offset:2px}
+.quiz-option.correct{background:#eaf7ef;border-color:#82bd98}
+.quiz-option.incorrect{background:#fff0f1;border-color:#e2a0a9}
+.quiz-option:disabled{cursor:default;transform:none}
+.quiz-feedback{min-height:26px;margin:10px 0 0;font-weight:600;font-size:14px;color:var(--muted)}
+.quiz-feedback.good{color:#28764a}.quiz-feedback.try{color:#a14e5b}
+.quiz-reset{margin-top:18px;border:0;border-radius:999px;padding:11px 18px;background:linear-gradient(110deg,#d995bd,#9b83c8);color:#fff;font:700 14px inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.quiz-question,.quiz-option,.quiz-progress-fill{transition:none}.quiz-question{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -85,12 +106,101 @@ footer{max-width:920px;margin:auto;padding:0 20px 40px;color:var(--muted);font:1
 <div class="example"><b>Mạch kiến thức:</b><p>Thành phần nguyên tử → cấu hình electron → vị trí trong bảng tuần hoàn → tính chất nguyên tố → khả năng tạo liên kết.</p></div>
 
 <h2 id="tukiemtra">Tự kiểm tra trước khi thuyết trình</h2>
-<ol><li>Nguyên tử trung hòa có quan hệ như thế nào giữa số proton và electron?</li><li>Một nguyên tử có Z = 17, A = 35. Hãy xác định số proton, electron và neutron.</li><li>Nguyên tố cùng chu kì có điểm gì giống nhau về cấu tạo electron?</li><li>Nêu xu hướng biến đổi bán kính nguyên tử khi đi từ trái sang phải trong một chu kì.</li><li>Phân biệt liên kết ion và liên kết cộng hóa trị.</li><li>Liên kết hydrogen thường có vai trò gì giữa các phân tử nước?</li></ol>
-<p>Hãy thử trả lời bằng lời của mình. Nếu chưa chắc, quay lại mục tương ứng rồi ghi một câu hỏi cần trao đổi trên lớp.</p>
+<p class="quiz-intro">Chọn một đáp án cho mỗi câu. Sau khi chọn, trang sẽ báo kết quả và giải thích ngắn để em ôn lại kiến thức.</p>
+<div class="quiz-progress" aria-live="polite"><b id="quiz-score">Đã trả lời đúng: 0/6 câu</b><div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div></div>
+<div class="quiz-question"><h3> Câu 1. Một nguyên tử trung hòa có Z = 17. Số electron của nguyên tử là bao nhiêu?</h3><div class="quiz-options">
+<button class="quiz-option" data-correct="false">A. 8 electron</button><button class="quiz-option" data-correct="true">B. 17 electron</button><button class="quiz-option" data-correct="false">C. 18 electron</button><button class="quiz-option" data-correct="false">D. 35 electron</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="quiz-question"><h3>Câu 2. Nguyên tử có A = 35 và Z = 17. Số neutron là:</h3><div class="quiz-options">
+<button class="quiz-option" data-correct="false">A. 17</button><button class="quiz-option" data-correct="true">B. 18</button><button class="quiz-option" data-correct="false">C. 35</button><button class="quiz-option" data-correct="false">D. 52</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="quiz-question"><h3>Câu 3. Các nguyên tố trong cùng một chu kì có điểm chung nào?</h3><div class="quiz-options">
+<button class="quiz-option" data-correct="true">A. Có cùng số lớp electron</button><button class="quiz-option" data-correct="false">B. Có cùng số electron lớp ngoài cùng</button><button class="quiz-option" data-correct="false">C. Có cùng số proton</button><button class="quiz-option" data-correct="false">D. Có tính chất hóa học hoàn toàn giống nhau</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="quiz-question"><h3>Câu 4. Trong một chu kì, đi từ trái sang phải, bán kính nguyên tử nhìn chung biến đổi như thế nào?</h3><div class="quiz-options">
+<button class="quiz-option" data-correct="false">A. Tăng</button><button class="quiz-option" data-correct="true">B. Giảm</button><button class="quiz-option" data-correct="false">C. Không đổi</button><button class="quiz-option" data-correct="false">D. Tăng rồi không đổi</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="quiz-question"><h3>Câu 5. Liên kết ion được hình thành chủ yếu do:</h3><div class="quiz-options">
+<button class="quiz-option" data-correct="false">A. Các nguyên tử dùng chung electron</button><button class="quiz-option" data-correct="true">B. Lực hút tĩnh điện giữa các ion trái dấu</button><button class="quiz-option" data-correct="false">C. Các phân tử hút nhau bằng liên kết hydrogen</button><button class="quiz-option" data-correct="false">D. Các nguyên tử có cùng số neutron</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="quiz-question"><h3>Câu 6. Liên kết cộng hóa trị hình thành khi các nguyên tử:</h3><div class="quiz-options">
+<button class="quiz-option" data-correct="true">A. Dùng chung một hay nhiều cặp electron</button><button class="quiz-option" data-correct="false">B. Luôn chuyển hoàn toàn electron cho nhau</button><button class="quiz-option" data-correct="false">C. Có cùng số hiệu nguyên tử</button><button class="quiz-option" data-correct="false">D. Tạo thành các ion trái dấu</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+<button type="button" class="quiz-reset" id="quiz-reset">Làm lại bài trắc nghiệm ↻</button>
+<p>Hãy đọc phần giải thích sau mỗi câu. Nếu trả lời chưa đúng, em có thể chọn lại đáp án khác trước khi chuyển sang câu tiếp theo.</p>
 
 <h2 id="tailieu">Tài liệu tham khảo</h2>
 <ul><li>Sách giáo khoa Hóa học 10 – bộ Kết nối tri thức với cuộc sống, Nhà xuất bản Giáo dục Việt Nam.</li><li><a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">NIST – Periodic Table of the Elements</a>.</li><li><a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener">IUPAC – Periodic Table of Elements</a>.</li></ul>
 <p><i>Tài liệu tóm lược để đọc trước và ôn tập. Khi làm bài tập, hãy đối chiếu thuật ngữ, phạm vi và yêu cầu cụ thể trong sách giáo khoa cùng hướng dẫn của giáo viên.</i></p>
 </article></div></main>
 <footer>Hóa học 10 · Tài liệu đọc trước bài · Có thể dùng chức năng in của trình duyệt để lưu thành PDF.</footer>
+
+<script>
+(() => {
+  const questions = [...document.querySelectorAll('.quiz-question')];
+  const explanations = [
+    'Nguyên tử trung hòa có số electron bằng số proton, nên e = Z = 17.',
+    'Số neutron N = A − Z = 35 − 17 = 18.',
+    'Các nguyên tố trong cùng một chu kì có cùng số lớp electron.',
+    'Trong một chu kì, điện tích hạt nhân tăng dần nên bán kính nguyên tử nhìn chung giảm.',
+    'Liên kết ion là lực hút tĩnh điện giữa các ion mang điện tích trái dấu.',
+    'Liên kết cộng hóa trị được tạo thành khi các nguyên tử dùng chung một hay nhiều cặp electron.'
+  ];
+  let correctCount = 0;
+  const score = document.getElementById('quiz-score');
+  const fill = document.getElementById('quiz-progress-fill');
+  function updateProgress() {
+    const answered = questions.filter(q => q.dataset.answered === 'true').length;
+    score.textContent = 'Đã trả lời đúng: ' + correctCount + '/6 câu · Đã làm: ' + answered + '/6';
+    fill.style.width = (answered / questions.length * 100) + '%';
+  }
+  questions.forEach((question,index) => {
+    const feedback = question.querySelector('.quiz-feedback');
+    question.querySelectorAll('.quiz-option').forEach(option => {
+      option.addEventListener('click', () => {
+        if (question.dataset.answered === 'true') return;
+        const isCorrect = option.dataset.correct === 'true';
+        question.querySelectorAll('.quiz-option').forEach(btn => btn.disabled = true);
+        option.classList.add(isCorrect ? 'correct' : 'incorrect');
+        if (isCorrect) {
+          correctCount++;
+          feedback.textContent = 'Chính xác! ' + explanations[index];
+          feedback.className = 'quiz-feedback good';
+          question.dataset.answered = 'true';
+        } else {
+          feedback.textContent = 'Chưa đúng. ' + explanations[index] + ' Em có thể thử lại.';
+          feedback.className = 'quiz-feedback try';
+          question.querySelectorAll('.quiz-option').forEach(btn => btn.disabled = false);
+          option.disabled = true;
+        }
+        updateProgress();
+      });
+    });
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    correctCount = 0;
+    questions.forEach(q => {
+      delete q.dataset.answered;
+      q.querySelectorAll('.quiz-option').forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove('correct','incorrect');
+      });
+      const feedback = q.querySelector('.quiz-feedback');
+      feedback.textContent = '';
+      feedback.className = 'quiz-feedback';
+    });
+    updateProgress();
+    questions[0].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    questions.forEach(q => observer.observe(q));
+  } else {
+    questions.forEach(q => q.classList.add('is-visible'));
+  }
+  updateProgress();
+})();
+</script>
+
 </body></html>
